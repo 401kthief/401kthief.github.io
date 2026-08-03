@@ -21,6 +21,8 @@
     --rule:#2a4a34;
     --blue:#4fb3ff;
     --blue-dim:#1f5f8f;
+    --red:#ff5555;
+    --red-dim:#8a2a2a;
   }
 
   *{box-sizing:border-box;}
@@ -45,20 +47,26 @@
     border-bottom:2px solid var(--green-dim);
     overflow:hidden;
     white-space:nowrap;
-    padding:8px 0;
-    font-size:13px;
-    letter-spacing:1px;
+    padding:7px 0;
+    font-size:11px;
+    letter-spacing:0.5px;
+  }
+  .ticker-track{
+    display:inline-flex;
+    width:max-content;
+    animation: scroll-left 32s linear infinite;
   }
   .ticker{
-    display:inline-block;
-    padding-left:100%;
-    animation: scroll-left 32s linear infinite;
+    display:inline-flex;
+    white-space:nowrap;
+    padding-right:0;
   }
   .ticker span{ color:var(--green); }
   .ticker span.amber{ color:var(--amber); }
+  .ticker span.red{ color:var(--red); }
   @keyframes scroll-left{
     0%{ transform:translateX(0); }
-    100%{ transform:translateX(-100%); }
+    100%{ transform:translateX(-50%); }
   }
 
   /* ---------- Header / hero ---------- */
@@ -123,12 +131,12 @@
     color:#000;
   }
   .shortcut-btn.blue{
-    border-color:var(--blue);
-    color:var(--blue);
+    border-color:var(--red);
+    color:var(--red);
   }
   .shortcut-btn.blue:hover, .shortcut-btn.blue:focus-visible{
-    background:var(--blue);
-    color:#001522;
+    background:var(--red);
+    color:#210707;
   }
 
   .rule{
@@ -237,7 +245,7 @@
   .flavor{ color:var(--green-dim); font-size:12px; }
   .arrow{ font-size:18px; }
 
-  /* ---------- Partnerships board (blue) ---------- */
+  /* ---------- Partnerships board (red) ---------- */
   .partner-section{
     margin-top:8px;
   }
@@ -245,9 +253,9 @@
     list-style:none;
     margin:0;
     padding:0;
-    border-top:1px solid var(--blue-dim);
+    border-top:1px solid var(--red-dim);
   }
-  .partner-list li{ border-bottom:1px solid var(--blue-dim); }
+  .partner-list li{ border-bottom:1px solid var(--red-dim); }
   .partner-list a{
     display:grid;
     grid-template-columns:80px 1fr auto;
@@ -259,15 +267,15 @@
     transition: background 0.15s ease, color 0.15s ease;
   }
   .partner-list a:hover, .partner-list a:focus-visible{
-    background:var(--blue);
-    color:#001522;
+    background:var(--red);
+    color:#210707;
   }
-  .partner-list a:hover .sym, .partner-list a:focus-visible .sym{ color:#001522; }
-  .partner-list a:hover .flavor, .partner-list a:focus-visible .flavor{ color:#012238; }
-  .partner-list a:focus-visible{ outline:2px dashed var(--blue); outline-offset:-4px; }
-  .partner-list .sym{ color:var(--blue); }
-  .partner-list .flavor{ color:var(--blue-dim); }
-  .board-label.blue{ color:var(--blue-dim); }
+  .partner-list a:hover .sym, .partner-list a:focus-visible .sym{ color:#210707; }
+  .partner-list a:hover .flavor, .partner-list a:focus-visible .flavor{ color:#2a0909; }
+  .partner-list a:focus-visible{ outline:2px dashed var(--red); outline-offset:-4px; }
+  .partner-list .sym{ color:var(--red); }
+  .partner-list .flavor{ color:var(--red-dim); }
+  .board-label.blue{ color:var(--red-dim); }
 
   /* ---------- Footer ---------- */
   footer{
@@ -279,11 +287,6 @@
     font-size:10px;
     line-height:1.8;
     letter-spacing:0.5px;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .ticker{ animation:none; padding-left:0; }
-    .eyebrow::after{ animation:none; }
   }
 
   /* ---------- Scroll cue ---------- */
@@ -305,7 +308,7 @@
   .scroll-cue .chevrons span{
     font-size:14px;
     line-height:1;
-    color:var(--green);
+    color:var(--red);
     animation: chevron-fade 1.6s ease-in-out infinite;
   }
   .scroll-cue .chevrons span:nth-child(2){ animation-delay:0.2s; }
@@ -351,10 +354,6 @@
   @media (max-width:600px){
     .scroll-rail-unused{ display:none; }
   }
-  @media (prefers-reduced-motion: reduce){
-    .money-layer{ display:none; }
-    .scroll-cue .chevrons span{ animation:none; opacity:1; }
-  }
 </style>
 </head>
 <body>
@@ -368,17 +367,21 @@
 </div>
 
 <div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker">
-    <span>401KTHIEF</span> &nbsp;▲&nbsp;
-    <span class="amber">FINANCE &amp; MARKETS COMMENTARY</span> &nbsp;▼&nbsp;
-    <span>NEW UPLOADS WEEKLY</span> &nbsp;▲&nbsp;
-    <span class="amber">NOT FINANCIAL ADVICE</span> &nbsp;▼&nbsp;
-    <span>DO YOUR OWN RESEARCH</span> &nbsp;▲&nbsp;
-    <span class="amber">401KTHIEF</span> &nbsp;▼&nbsp;
-    <span>FINANCE &amp; MARKETS COMMENTARY</span> &nbsp;▲&nbsp;
-    <span class="amber">NEW UPLOADS WEEKLY</span> &nbsp;▼&nbsp;
-    <span>NOT FINANCIAL ADVICE</span> &nbsp;▲&nbsp;
-    <span class="amber">DO YOUR OWN RESEARCH</span> &nbsp;▼&nbsp;
+  <div class="ticker-track">
+    <div class="ticker">
+      <span>401KTHIEF</span> &nbsp;▲&nbsp;
+      <span class="amber">FINANCE &amp; MARKETS COMMENTARY</span> &nbsp;<span class="red">▼</span>&nbsp;
+      <span class="red">NEW UPLOADS WEEKLY</span> &nbsp;▲&nbsp;
+      <span class="amber">NOT FINANCIAL ADVICE</span> &nbsp;<span class="red">▼</span>&nbsp;
+      <span class="red">DO YOUR OWN RESEARCH</span> &nbsp;▲&nbsp;
+    </div>
+    <div class="ticker">
+      <span>401KTHIEF</span> &nbsp;▲&nbsp;
+      <span class="amber">FINANCE &amp; MARKETS COMMENTARY</span> &nbsp;<span class="red">▼</span>&nbsp;
+      <span class="red">NEW UPLOADS WEEKLY</span> &nbsp;▲&nbsp;
+      <span class="amber">NOT FINANCIAL ADVICE</span> &nbsp;<span class="red">▼</span>&nbsp;
+      <span class="red">DO YOUR OWN RESEARCH</span> &nbsp;▲&nbsp;
+    </div>
   </div>
 </div>
 
@@ -456,21 +459,21 @@
     </div>
     <ul class="partner-list">
       <li>
-        <a href="#" target="_blank" rel="noopener noreferrer">
+        <a href="https://app.alphacapitalgroup.uk/signup/401" target="_blank" rel="noopener noreferrer">
           <span class="sym">01</span>
           <span class="desc">
-            <div class="name">PARTNER NAME</div>
-            <div class="flavor">what the partnership is</div>
+            <div class="name">ALPHA CAPITAL GROUP</div>
+            <div class="flavor">UK prop firm &middot; code 401 for a discount</div>
           </span>
           <span class="arrow">▲ VIEW</span>
         </a>
       </li>
       <li>
-        <a href="#" target="_blank" rel="noopener noreferrer">
+        <a href="https://tradesaveplus.com/?ref=401" target="_blank" rel="noopener noreferrer">
           <span class="sym">02</span>
           <span class="desc">
-            <div class="name">PARTNER NAME</div>
-            <div class="flavor">what the partnership is</div>
+            <div class="name">TRADESAVE+</div>
+            <div class="flavor">trading journal &amp; market analysis &middot; code 401 for a discount</div>
           </span>
           <span class="arrow">▲ VIEW</span>
         </a>
@@ -505,23 +508,18 @@
   }
 
   // boot line typewriter, skipped for reduced-motion users
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bootEl = document.getElementById('bootline');
   const bootText = "SYSTEM READY // TERMINAL ONLINE";
-  if(!prefersReduced){
-    bootEl.textContent = '';
-    let i = 0;
-    function type(){
-      if(i <= bootText.length){
-        bootEl.textContent = bootText.slice(0, i);
-        i++;
-        setTimeout(type, 28);
-      }
+  bootEl.textContent = '';
+  let i = 0;
+  function type(){
+    if(i <= bootText.length){
+      bootEl.textContent = bootText.slice(0, i);
+      i++;
+      setTimeout(type, 28);
     }
-    type();
-  } else {
-    bootEl.textContent = bootText;
   }
+  type();
 </script>
 
 </body>
