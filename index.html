@@ -267,6 +267,7 @@
   /* ---------- Marquee rows (partners + socials) ---------- */
   .mq-section{ margin-top:48px; }
   .mq-section + .mq-section{ margin-top:40px; }
+  .mq-second{ margin-top:12px; }
   .mq{
     font-size:var(--mq-fs, 20px);
     overflow:hidden;
@@ -464,10 +465,17 @@
     <div class="mq" data-speed="38">
       <div class="mq-track">
         <div class="mq-group">
-        <span class="mq-item"><a class="mq-name" style="--c:#c6f432;" href="https://401kthief.github.io/newstrader.github.io/" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> NEWS TRADER</a></span>
-        <span class="mq-item"><a class="mq-name" style="--c:#22c55e;" href="https://tradesaveplus.com/?ref=401" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> TRADESAVE+</a></span>
         <span class="mq-item"><a class="mq-name" style="--c:#003dfb;--hov:#fff;" href="https://www.webull.com.au/s/2W7auJr83Tncby7p7Z" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> WEBULL</a></span>
         <span class="mq-item"><a class="mq-name" style="--c:#ffffff;" href="https://app.alphacapitalgroup.uk/signup/401" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> ALPHA CAPITAL</a></span>
+        <span class="mq-item"><a class="mq-name" style="--c:#506af5;--hov:#fff;" href="https://fomo.family/r/401kthief" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> FOMO</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="mq mq-second" data-speed="42">
+      <div class="mq-track">
+        <div class="mq-group">
+        <span class="mq-item"><a class="mq-name" style="--c:#c6f432;" href="https://401kthief.github.io/newstrader.github.io/" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> LEARN TO TRADE NEWS</a></span>
+        <span class="mq-item"><a class="mq-name" style="--c:#22c55e;" href="https://tradesaveplus.com/?ref=401" target="_blank" rel="noopener noreferrer"><span class="mq-arrow" aria-hidden="true">▲</span> TRADESAVE+</a></span>
         </div>
       </div>
     </div>
@@ -540,17 +548,26 @@
     });
   }
   function buildMarquees(){
+    // pass 1: reset each row and find the largest type size (10px to 20px) at which one full set fits in view
     marquees.forEach(mq => {
       const track = mq.querySelector('.mq-track');
       track.querySelectorAll('.mq-group:not(:first-child)').forEach(g => g.remove());
       const group = track.querySelector('.mq-group');
-      const keep = parseInt(mq.dataset.count, 10);
       group.innerHTML = mq.dataset.base;
-      // pick the largest type size (10px to 20px) at which one full set of links fits in view
       mq.style.setProperty('--mq-fs', '20px');
-      const need = group.offsetWidth;
-      const fs = Math.max(10, Math.min(20, 20 * (mq.clientWidth * 0.96) / need));
-      mq.style.setProperty('--mq-fs', fs.toFixed(2) + 'px');
+      mq._fs = Math.max(10, Math.min(20, 20 * (mq.clientWidth * 0.96) / group.offsetWidth));
+    });
+    // rows stacked in the same section share one size so they match
+    document.querySelectorAll('.mq-section').forEach(sec => {
+      const rows = Array.from(sec.querySelectorAll('.mq'));
+      const fs = Math.min(...rows.map(r => r._fs));
+      rows.forEach(r => r.style.setProperty('--mq-fs', fs.toFixed(2) + 'px'));
+    });
+    // pass 2: repeat links to fill the row, then clone for a seamless loop
+    marquees.forEach(mq => {
+      const track = mq.querySelector('.mq-track');
+      const group = track.querySelector('.mq-group');
+      const keep = parseInt(mq.dataset.count, 10);
       let guard = 0;
       while (group.offsetWidth < mq.clientWidth && guard++ < 12) {
         group.insertAdjacentHTML('beforeend', mq.dataset.base);
